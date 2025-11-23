@@ -32,7 +32,8 @@ export default function Calendar() {
   const createTaskMutation = useMutation({
     mutationFn: (data: any) => apiRequest("POST", "/api/tasks", data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks"], refetchType: "all" });
+      setTaskDialogOpen(false);
       toast({ description: "Task created successfully" });
     },
   });

@@ -42,7 +42,8 @@ function AppContent() {
   const createTaskMutation = useMutation({
     mutationFn: (data: any) => apiRequest("POST", "/api/tasks", data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks"], refetchType: "all" });
+      setTaskDialogOpen(false);
     },
   });
 
@@ -56,7 +57,8 @@ function AppContent() {
       return apiRequest("POST", "/api/sections", payload);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/sections"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/sections"], refetchType: "all" });
+      setSectionDialogOpen(false);
     },
   });
 

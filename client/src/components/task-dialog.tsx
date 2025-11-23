@@ -59,7 +59,6 @@ export function TaskDialog({
   const handleSubmit = (data: InsertTask) => {
     onSubmit(data);
     form.reset();
-    onOpenChange(false);
   };
 
   return (

@@ -65,7 +65,6 @@ export function SectionDialog({
   const handleSubmit = (data: InsertSection) => {
     onSubmit(data);
     form.reset();
-    onOpenChange(false);
   };
 
   return (

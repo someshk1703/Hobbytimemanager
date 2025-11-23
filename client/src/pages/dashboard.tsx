@@ -36,7 +36,8 @@ export default function Dashboard() {
   const createTaskMutation = useMutation({
     mutationFn: (data: any) => apiRequest("POST", "/api/tasks", data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks"], refetchType: "all" });
+      setTaskDialogOpen(false);
       toast({ description: "Task created successfully" });
     },
   });
@@ -45,14 +46,14 @@ export default function Dashboard() {
     mutationFn: ({ id, data }: { id: string; data: any }) =>
       apiRequest("PATCH", `/api/tasks/${id}`, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks"], refetchType: "all" });
     },
   });
 
   const deleteTaskMutation = useMutation({
     mutationFn: (id: string) => apiRequest("DELETE", `/api/tasks/${id}`),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks"], refetchType: "all" });
       toast({ description: "Task deleted" });
     },
   });
